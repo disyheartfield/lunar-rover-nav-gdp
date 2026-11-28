@@ -1,0 +1,6 @@
+newmtl lunar_soil
+Ka 0.25 0.25 0.25
+Kd 0.45 0.43 0.40
+Ks 0.02 0.02 0.02
+Ns 10
+illum 2
