@@ -1,0 +1,1257 @@
+<sdf version="1.9">
+  <world name="lunar">
+    <gravity>0 0 -1.62</gravity>
+    <physics name="physics" type="ignored">
+      <max_step_size>0.002</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics" />
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands" />
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster" />
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu" />
+    <scene>
+      <ambient>0.1 0.1 0.1 1</ambient>
+      <background>0.02 0.02 0.02 1</background>
+      <shadows>true</shadows>
+    </scene>
+    <light name="sun" type="directional">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.9 0.9 0.85 1</diffuse>
+      <specular>0.1 0.1 0.1 1</specular>
+      <direction>-0.7 -0.7 -0.17</direction>
+    </light>
+    <model name="lunar_terrain">
+      <static>true</static>
+      <link name="terrain">
+        <collision name="collision">
+          <geometry>
+            <mesh>
+              <uri>file:///home/daisy/lunar_nav_ws/terrain/lunar_terrain.obj</uri>
+            </mesh>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/daisy/lunar_nav_ws/terrain/lunar_terrain_textured.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>1 1 1 1</diffuse>
+            <pbr>
+              <metal>
+                <albedo_map>/home/daisy/lunar_nav_ws/terrain/regolith.png</albedo_map>
+                <roughness>0.95</roughness>
+                <metalness>0.0</metalness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="lunar_rock_0">
+      <static>true</static>
+      <pose>-7.679162553477122 -4.751123655276738 1.2685687908024135 0 0 6.227356744638592</pose>
+      <link name="rock">
+        <collision name="collision">
+          <geometry>
+            <sphere>
+              <radius>0.03541207197802297</radius>
+            </sphere>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/daisy/lunar_nav_ws/terrain/rocks/rock_1.obj</uri>
+              <scale>0.05058867425431854 0.040470939403454836 0.03541207197802297</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.3585574578841486 0.3585574578841486 0.34062958498994117 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="lunar_rock_1">
+      <static>true</static>
+      <pose>8.331631296769073 6.837920667717944 1.2364053199449516 0 0 2.381591819566651</pose>
+      <link name="rock">
+        <collision name="collision">
+          <geometry>
+            <sphere>
+              <radius>0.07184066374738161</radius>
+            </sphere>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/daisy/lunar_nav_ws/terrain/rocks/rock_3.obj</uri>
+              <scale>0.1026295196391166 0.08210361571129328 0.07184066374738161</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.27013088033422955 0.27013088033422955 0.2566243363175181 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="lunar_rock_2">
+      <static>true</static>
+      <pose>-0.2977485703613265 -8.83114352668624 1.328150037605894 0 0 0.9676239221309121</pose>
+      <link name="rock">
+        <collision name="collision">
+          <geometry>
+            <sphere>
+              <radius>0.06569355783407525</radius>
+            </sphere>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/daisy/lunar_nav_ws/terrain/rocks/rock_1.obj</uri>
+              <scale>0.09384793976296466 0.07507835181037173 0.06569355783407525</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.33931094433264564 0.33931094433264564 0.32234539711601334 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="lunar_rock_3">
+      <static>true</static>
+      <pose>-8.779600295716747 -3.1123745587891785 1.274462329605392 0 0 5.581249234357118</pose>
+      <link name="rock">
+        <collision name="collision">
+          <geometry>
+            <sphere>
+              <radius>0.05499185509572864</radius>
+            </sphere>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/daisy/lunar_nav_ws/terrain/rocks/rock_6.obj</uri>
+              <scale>0.07855979299389806 0.06284783439511846 0.05499185509572864</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.3536360629191534 0.3536360629191534 0.3359542597731957 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="lunar_rock_4">
+      <static>true</static>
+      <pose>6.933060440943283 -4.03049486375165 1.1934936570010184 0 0 5.564063552633636</pose>
+      <link name="rock">
+        <collision name="collision">
+          <geometry>
+            <sphere>
+              <radius>0.056543696881823056</radius>
+            </sphere>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/daisy/lunar_nav_ws/terrain/rocks/rock_3.obj</uri>
+              <scale>0.0807767098311758 0.06462136786494065 0.056543696881823056</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.3179934627849394 0.3179934627849394 0.3020937896456924 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="lunar_rock_5">
+      <static>true</static>
+      <pose>4.070492016071482 0.018057434615492696 1.2212633369117811 0 0 0.46414305304066245</pose>
+      <link name="rock">
+        <collision name="collision">
+          <geometry>
+            <sphere>
+              <radius>0.048600354469137304</radius>
+            </sphere>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/daisy/lunar_nav_ws/terrain/rocks/rock_5.obj</uri>
+              <scale>0.0694290778130533 0.05554326225044264 0.048600354469137304</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.3057689415646404 0.3057689415646404 0.2904804944864084 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="lunar_rock_6">
+      <static>true</static>
+      <pose>-7.4071230806252455 -4.087320003555932 1.2602340101788487 0 0 3.4279531977796713</pose>
+      <link name="rock">
+        <collision name="collision">
+          <geometry>
+            <sphere>
+              <radius>0.021642665191191027</radius>
+            </sphere>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/daisy/lunar_nav_ws/terrain/rocks/rock_6.obj</uri>
+              <scale>0.030918093130272897 0.02473447450421832 0.021642665191191027</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.28438619025728795 0.28438619025728795 0.2701668807444235 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="lunar_rock_7">
+      <static>true</static>
+      <pose>-5.452751831511464 0.3817182967000221 1.3460682768407808 0 0 5.69124959488117</pose>
+      <link name="rock">
+        <collision name="collision">
+          <geometry>
+            <sphere>
+              <radius>0.07864535735651827</radius>
+            </sphere>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/daisy/lunar_nav_ws/terrain/rocks/rock_2.obj</uri>
+              <scale>0.11235051050931183 0.08988040840744947 0.07864535735651827</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.2681761181980783 0.2681761181980783 0.25476731228817434 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="lunar_rock_8">
+      <static>true</static>
+      <pose>4.88666174902311 -0.5036425398881086 1.2145681120157137 0 0 2.7418334829349478</pose>
+      <link name="rock">
+        <collision name="collision">
+          <geometry>
+            <sphere>
+              <radius>0.06255279436279837</radius>
+            </sphere>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/daisy/lunar_nav_ws/terrain/rocks/rock_5.obj</uri>
+              <scale>0.08936113480399768 0.07148890784319815 0.06255279436279837</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.40326474806794776 0.40326474806794776 0.38310151066455034 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="lunar_rock_9">
+      <static>true</static>
+      <pose>2.3384218094348768 -0.3929927601923513 1.218910123118155 0 0 1.0025646928178433</pose>
+      <link name="rock">
+        <collision name="collision">
+          <geometry>
+            <sphere>
+              <radius>0.04523358217708199</radius>
+            </sphere>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/daisy/lunar_nav_ws/terrain/rocks/rock_7.obj</uri>
+              <scale>0.06461940311011713 0.051695522488093705 0.04523358217708199</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.4316787839683469 0.4316787839683469 0.4100948447699295 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="lunar_rock_10">
+      <static>true</static>
+      <pose>2.865947328926435 6.501550649800729 1.3940568108635751 0 0 5.824225346710609</pose>
+      <link name="rock">
+        <collision name="collision">
+          <geometry>
+            <sphere>
+              <radius>0.07788323656642299</radius>
+            </sphere>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/daisy/lunar_nav_ws/terrain/rocks/rock_2.obj</uri>
+              <scale>0.11126176652346143 0.08900941321876915 0.07788323656642299</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.2611804834961654 0.2611804834961654 0.24812145932135712 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="lunar_rock_11">
+      <static>true</static>
+      <pose>-6.911056268741216 1.0356174515969503 0.7436607621473453 0 0 5.734943533712798</pose>
+      <link name="rock">
+        <collision name="collision">
+          <geometry>
+            <sphere>
+              <radius>0.06425703558467602</radius>
+            </sphere>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/daisy/lunar_nav_ws/terrain/rocks/rock_6.obj</uri>
+              <scale>0.09179576512096574 0.07343661209677259 0.06425703558467602</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.3014058703875738 0.3014058703875738 0.2863355768681951 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="lunar_rock_12">
+      <static>true</static>
+      <pose>1.9177271933603581 -0.11627006135718254 1.226452963561188 0 0 5.412931052479951</pose>
+      <link name="rock">
+        <collision name="collision">
+          <geometry>
+            <sphere>
+              <radius>0.026682588092618854</radius>
+            </sphere>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/daisy/lunar_nav_ws/terrain/rocks/rock_0.obj</uri>
+              <scale>0.038117982989455505 0.030494386391564404 0.026682588092618854</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.3228268192151227 0.3228268192151227 0.30668547825436654 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="lunar_rock_13">
+      <static>true</static>
+      <pose>1.3337885204977837 -4.26529810925202 1.210426961478428 0 0 3.8809356226874154</pose>
+      <link name="rock">
+        <collision name="collision">
+          <geometry>
+            <sphere>
+              <radius>0.06712552156653531</radius>
+            </sphere>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/daisy/lunar_nav_ws/terrain/rocks/rock_6.obj</uri>
+              <scale>0.0958936022379076 0.0767148817903261 0.06712552156653531</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.3017340574059287 0.3017340574059287 0.2866473545356322 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="lunar_rock_14">
+      <static>true</static>
+      <pose>-3.5225695060018323 -5.29459333952282 1.3773600167599545 0 0 2.486073557895332</pose>
+      <link name="rock">
+        <collision name="collision">
+          <geometry>
+            <sphere>
+              <radius>0.08389977490190734</radius>
+            </sphere>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/daisy/lunar_nav_ws/terrain/rocks/rock_2.obj</uri>
+              <scale>0.11985682128843905 0.09588545703075124 0.08389977490190734</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.47545397227377284 0.47545397227377284 0.4516812736600842 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="lunar_rock_15">
+      <static>true</static>
+      <pose>-1.456606210865754 8.469425875265438 1.463766232107175 0 0 4.799568018357328</pose>
+      <link name="rock">
+        <collision name="collision">
+          <geometry>
+            <sphere>
+              <radius>0.038520627383299776</radius>
+            </sphere>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/daisy/lunar_nav_ws/terrain/rocks/rock_3.obj</uri>
+              <scale>0.055029467690428255 0.04402357415234261 0.038520627383299776</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.359022551040882 0.359022551040882 0.3410714234888379 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="lunar_rock_16">
+      <static>true</static>
+      <pose>-4.505400806109824 4.089042769229053 1.1761712769344856 0 0 6.251779392621411</pose>
+      <link name="rock">
+        <collision name="collision">
+          <geometry>
+            <sphere>
+              <radius>0.03697511862428699</radius>
+            </sphere>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/daisy/lunar_nav_ws/terrain/rocks/rock_7.obj</uri>
+              <scale>0.0528215980346957 0.04225727842775656 0.03697511862428699</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.28846580805914457 0.28846580805914457 0.2740425176561873 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="lunar_rock_17">
+      <static>true</static>
+      <pose>2.1761386982139026 -7.817066135321253 1.2419941509785457 0 0 2.3366739969927375</pose>
+      <link name="rock">
+        <collision name="collision">
+          <geometry>
+            <sphere>
+              <radius>0.019643042102712522</radius>
+            </sphere>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/daisy/lunar_nav_ws/terrain/rocks/rock_0.obj</uri>
+              <scale>0.02806148871816075 0.0224491909745286 0.019643042102712522</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.2667304730256343 0.2667304730256343 0.25339394937435256 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="lunar_rock_18">
+      <static>true</static>
+      <pose>-4.074409816658213 -4.566918886747939 1.292108231126512 0 0 6.135687134692032</pose>
+      <link name="rock">
+        <collision name="collision">
+          <geometry>
+            <sphere>
+              <radius>0.05019677395276233</radius>
+            </sphere>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/daisy/lunar_nav_ws/terrain/rocks/rock_7.obj</uri>
+              <scale>0.07170967707537476 0.057367741660299815 0.05019677395276233</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.37455834467819843 0.37455834467819843 0.3558304274442885 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="lunar_rock_19">
+      <static>true</static>
+      <pose>-8.050238358384684 -3.219336171380121 1.2609148363620357 0 0 5.3688214544024</pose>
+      <link name="rock">
+        <collision name="collision">
+          <geometry>
+            <sphere>
+              <radius>0.07222679073504557</radius>
+            </sphere>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/daisy/lunar_nav_ws/terrain/rocks/rock_1.obj</uri>
+              <scale>0.10318112962149367 0.08254490369719494 0.07222679073504557</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.35181015341796007 0.35181015341796007 0.33421964574706203 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="lunar_rock_20">
+      <static>true</static>
+      <pose>-7.163770649344805 4.413322194222626 1.0724786147146452 0 0 4.079144091815217</pose>
+      <link name="rock">
+        <collision name="collision">
+          <geometry>
+            <sphere>
+              <radius>0.057517965379330405</radius>
+            </sphere>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/daisy/lunar_nav_ws/terrain/rocks/rock_7.obj</uri>
+              <scale>0.08216852197047202 0.06573481757637761 0.057517965379330405</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.4344028207732318 0.4344028207732318 0.4126826797345702 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="lunar_rock_21">
+      <static>true</static>
+      <pose>8.501805553921487 2.022323421004124 1.2469048571357417 0 0 0.7802423731604045</pose>
+      <link name="rock">
+        <collision name="collision">
+          <geometry>
+            <sphere>
+              <radius>0.019481487748158135</radius>
+            </sphere>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/daisy/lunar_nav_ws/terrain/rocks/rock_7.obj</uri>
+              <scale>0.027830696783083052 0.022264557426466443 0.019481487748158135</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.28630032421302487 0.28630032421302487 0.27198530800237364 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="lunar_rock_22">
+      <static>true</static>
+      <pose>-4.057957272404259 5.405783831187502 1.174948679529712 0 0 1.457668949773065</pose>
+      <link name="rock">
+        <collision name="collision">
+          <geometry>
+            <sphere>
+              <radius>0.035264113101127495</radius>
+            </sphere>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/daisy/lunar_nav_ws/terrain/rocks/rock_6.obj</uri>
+              <scale>0.05037730443018214 0.04030184354414571 0.035264113101127495</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.3642740992449616 0.3642740992449616 0.3460603942827135 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="lunar_rock_23">
+      <static>true</static>
+      <pose>2.51023908530707 6.3840027821792 1.383451137604506 0 0 3.6978190384494942</pose>
+      <link name="rock">
+        <collision name="collision">
+          <geometry>
+            <sphere>
+              <radius>0.03943818100588866</radius>
+            </sphere>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/daisy/lunar_nav_ws/terrain/rocks/rock_4.obj</uri>
+              <scale>0.05634025857984095 0.04507220686387276 0.03943818100588866</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.258235771769178 0.258235771769178 0.2453239831807191 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="lunar_rock_24">
+      <static>true</static>
+      <pose>4.691531306829042 0.1026452044308197 1.2214357758409389 0 0 4.023076028912709</pose>
+      <link name="rock">
+        <collision name="collision">
+          <geometry>
+            <sphere>
+              <radius>0.05482428283417128</radius>
+            </sphere>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/daisy/lunar_nav_ws/terrain/rocks/rock_1.obj</uri>
+              <scale>0.07832040404881613 0.0626563232390529 0.05482428283417128</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.25580507547550774 0.25580507547550774 0.24301482170173233 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="lunar_rock_25">
+      <static>true</static>
+      <pose>-2.8518710443861615 -3.2824989114074876 1.2079429433915985 0 0 4.2288763111850365</pose>
+      <link name="rock">
+        <collision name="collision">
+          <geometry>
+            <sphere>
+              <radius>0.06912758435019688</radius>
+            </sphere>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/daisy/lunar_nav_ws/terrain/rocks/rock_6.obj</uri>
+              <scale>0.0987536919288527 0.07900295354308216 0.06912758435019688</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.28514113367745286 0.28514113367745286 0.2708840769935802 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="lunar_rock_26">
+      <static>true</static>
+      <pose>-5.272777705090498 -3.8217578128148313 1.241894876291261 0 0 1.75561766387344</pose>
+      <link name="rock">
+        <collision name="collision">
+          <geometry>
+            <sphere>
+              <radius>0.062496483968819634</radius>
+            </sphere>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/daisy/lunar_nav_ws/terrain/rocks/rock_3.obj</uri>
+              <scale>0.08928069138402805 0.07142455310722244 0.062496483968819634</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.3072794487161912 0.3072794487161912 0.2919154762803816 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="lunar_rock_27">
+      <static>true</static>
+      <pose>-8.00246089855635 4.001275050783603 0.5841416816881764 0 0 5.32323180784468</pose>
+      <link name="rock">
+        <collision name="collision">
+          <geometry>
+            <sphere>
+              <radius>0.07770528519343341</radius>
+            </sphere>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/daisy/lunar_nav_ws/terrain/rocks/rock_5.obj</uri>
+              <scale>0.11100755027633344 0.08880604022106675 0.07770528519343341</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.30383586355497794 0.30383586355497794 0.288644070377229 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="lunar_rock_28">
+      <static>true</static>
+      <pose>6.251684194428991 -7.214845242233432 1.2192774920246794 0 0 3.725245708431148</pose>
+      <link name="rock">
+        <collision name="collision">
+          <geometry>
+            <sphere>
+              <radius>0.06088950201534467</radius>
+            </sphere>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/daisy/lunar_nav_ws/terrain/rocks/rock_3.obj</uri>
+              <scale>0.08698500287906381 0.06958800230325106 0.06088950201534467</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.4162292907590368 0.4162292907590368 0.39541782622108496 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="lunar_rock_29">
+      <static>true</static>
+      <pose>6.1428898435429 2.77776394544051 1.2528799041474545 0 0 3.142593029742084</pose>
+      <link name="rock">
+        <collision name="collision">
+          <geometry>
+            <sphere>
+              <radius>0.05418437974990783</radius>
+            </sphere>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/daisy/lunar_nav_ws/terrain/rocks/rock_0.obj</uri>
+              <scale>0.07740625678558262 0.0619250054284661 0.05418437974990783</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.22480281863161355 0.22480281863161355 0.21356267770003287 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="lunar_rock_30">
+      <static>true</static>
+      <pose>-7.930820189024622 -4.647174082747838 1.2671065973100477 0 0 5.997628187004787</pose>
+      <link name="rock">
+        <collision name="collision">
+          <geometry>
+            <sphere>
+              <radius>0.07986453699300124</radius>
+            </sphere>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/daisy/lunar_nav_ws/terrain/rocks/rock_7.obj</uri>
+              <scale>0.1140921957042875 0.09127375656343001 0.07986453699300124</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.31729822968060006 0.31729822968060006 0.30143331819657004 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="lunar_rock_31">
+      <static>true</static>
+      <pose>3.2479778668927732 6.585830344129226 1.3439015166624104 0 0 1.8696034873151666</pose>
+      <link name="rock">
+        <collision name="collision">
+          <geometry>
+            <sphere>
+              <radius>0.026793210140465384</radius>
+            </sphere>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/daisy/lunar_nav_ws/terrain/rocks/rock_0.obj</uri>
+              <scale>0.03827601448637912 0.0306208115891033 0.026793210140465384</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.4448719950354101 0.4448719950354101 0.42262839528363955 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="lunar_rock_32">
+      <static>true</static>
+      <pose>8.828743728510345 5.03345032281943 1.2599788262491955 0 0 6.12056525003111</pose>
+      <link name="rock">
+        <collision name="collision">
+          <geometry>
+            <sphere>
+              <radius>0.060235354950928445</radius>
+            </sphere>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/daisy/lunar_nav_ws/terrain/rocks/rock_7.obj</uri>
+              <scale>0.08605050707275493 0.06884040565820394 0.060235354950928445</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.3769159544215051 0.3769159544215051 0.35807015670042985 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="lunar_rock_33">
+      <static>true</static>
+      <pose>0.3611283093605575 -8.044951377818757 1.2584692549844319 0 0 2.320418458957136</pose>
+      <link name="rock">
+        <collision name="collision">
+          <geometry>
+            <sphere>
+              <radius>0.05380404283959643</radius>
+            </sphere>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/daisy/lunar_nav_ws/terrain/rocks/rock_7.obj</uri>
+              <scale>0.07686291834228062 0.061490334673824504 0.05380404283959643</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.2629577426613675 0.2629577426613675 0.24980985552829912 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="lunar_rock_34">
+      <static>true</static>
+      <pose>0.29557652181788185 -8.617470016984925 1.2652911494887318 0 0 4.078124119046152</pose>
+      <link name="rock">
+        <collision name="collision">
+          <geometry>
+            <sphere>
+              <radius>0.034014269864735366</radius>
+            </sphere>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/daisy/lunar_nav_ws/terrain/rocks/rock_5.obj</uri>
+              <scale>0.0485918140924791 0.038873451273983284 0.034014269864735366</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.4059391933024996 0.4059391933024996 0.3856422336373746 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="lunar_rock_35">
+      <static>true</static>
+      <pose>-4.238616158559669 -4.084513098881354 1.235474986426292 0 0 3.6100200093803867</pose>
+      <link name="rock">
+        <collision name="collision">
+          <geometry>
+            <sphere>
+              <radius>0.04444250304752245</radius>
+            </sphere>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/daisy/lunar_nav_ws/terrain/rocks/rock_3.obj</uri>
+              <scale>0.06348929006788923 0.050791432054311386 0.04444250304752245</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.3897230110514663 0.3897230110514663 0.37023686049889293 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="lunar_rock_36">
+      <static>true</static>
+      <pose>1.0422597931798343 1.9239151509136985 1.2430692883807015 0 0 2.3763772947213213</pose>
+      <link name="rock">
+        <collision name="collision">
+          <geometry>
+            <sphere>
+              <radius>0.026193523069958587</radius>
+            </sphere>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/daisy/lunar_nav_ws/terrain/rocks/rock_4.obj</uri>
+              <scale>0.03741931867136941 0.02993545493709553 0.026193523069958587</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.39472038036291035 0.39472038036291035 0.3749843613447648 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="lunar_rock_37">
+      <static>true</static>
+      <pose>-8.566518675949652 -5.115160345506887 1.2705500486210197 0 0 0.5064799691179324</pose>
+      <link name="rock">
+        <collision name="collision">
+          <geometry>
+            <sphere>
+              <radius>0.028312550549703497</radius>
+            </sphere>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/daisy/lunar_nav_ws/terrain/rocks/rock_2.obj</uri>
+              <scale>0.04044650078529071 0.03235720062823257 0.028312550549703497</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.32534863159595373 0.32534863159595373 0.309081200016156 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="lunar_rock_38">
+      <static>true</static>
+      <pose>4.178937691389782 -6.614072218658881 1.2247107915270787 0 0 0.8978430487261986</pose>
+      <link name="rock">
+        <collision name="collision">
+          <geometry>
+            <sphere>
+              <radius>0.04106714967243114</radius>
+            </sphere>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/daisy/lunar_nav_ws/terrain/rocks/rock_3.obj</uri>
+              <scale>0.05866735667490164 0.046933885339921315 0.04106714967243114</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.22459085577162172 0.22459085577162172 0.21336131298304062 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="lunar_rock_39">
+      <static>true</static>
+      <pose>-3.2749340672295624 7.757575505173859 1.2684759693240653 0 0 1.7921323601479386</pose>
+      <link name="rock">
+        <collision name="collision">
+          <geometry>
+            <sphere>
+              <radius>0.064341431549021</radius>
+            </sphere>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/daisy/lunar_nav_ws/terrain/rocks/rock_6.obj</uri>
+              <scale>0.09191633078431571 0.07353306462745257 0.064341431549021</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.3755702057033504 0.3755702057033504 0.3567916954181829 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="lunar_rock_40">
+      <static>true</static>
+      <pose>-6.765472102526848 -6.668118944186578 1.3015428511831986 0 0 5.3713544243384215</pose>
+      <link name="rock">
+        <collision name="collision">
+          <geometry>
+            <sphere>
+              <radius>0.45078874310505623</radius>
+            </sphere>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/daisy/lunar_nav_ws/terrain/rocks/rock_0.obj</uri>
+              <scale>0.643983918721509 0.5151871349772071 0.45078874310505623</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.36842502903152685 0.36842502903152685 0.3500037775799505 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="lunar_rock_41">
+      <static>true</static>
+      <pose>-7.535741716944109 1.1146644247912825 0.45526097812369526 0 0 2.2185126382157536</pose>
+      <link name="rock">
+        <collision name="collision">
+          <geometry>
+            <sphere>
+              <radius>0.35346696245317305</radius>
+            </sphere>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/daisy/lunar_nav_ws/terrain/rocks/rock_7.obj</uri>
+              <scale>0.504952803504533 0.4039622428036264 0.35346696245317305</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.4157064691030774 0.4157064691030774 0.3949211456479235 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="lunar_rock_42">
+      <static>true</static>
+      <pose>-8.638787170717327 1.345725298609926 0.12096010162662812 0 0 4.083858582386353</pose>
+      <link name="rock">
+        <collision name="collision">
+          <geometry>
+            <sphere>
+              <radius>0.267433307265328</radius>
+            </sphere>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/daisy/lunar_nav_ws/terrain/rocks/rock_0.obj</uri>
+              <scale>0.38204758180761145 0.3056380654460892 0.267433307265328</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.26102773258541034 0.26102773258541034 0.24797634595613982 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="lunar_rock_43">
+      <static>true</static>
+      <pose>-4.12438758048278 -8.735945673394195 0.5914121887650258 0 0 5.834169229474066</pose>
+      <link name="rock">
+        <collision name="collision">
+          <geometry>
+            <sphere>
+              <radius>0.20989334989075584</radius>
+            </sphere>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/daisy/lunar_nav_ws/terrain/rocks/rock_6.obj</uri>
+              <scale>0.2998476427010798 0.23987811416086383 0.20989334989075584</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.22170390572094206 0.22170390572094206 0.21061871043489494 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="lunar_rock_44">
+      <static>true</static>
+      <pose>-1.5909239027318645 5.814442170997067 1.2329845682655511 0 0 2.456049343644566</pose>
+      <link name="rock">
+        <collision name="collision">
+          <geometry>
+            <sphere>
+              <radius>0.3355176267033618</radius>
+            </sphere>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/daisy/lunar_nav_ws/terrain/rocks/rock_2.obj</uri>
+              <scale>0.47931089529051696 0.3834487162324136 0.3355176267033618</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.4476153043634815 0.4476153043634815 0.4252345391453074 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="lunar_rock_45">
+      <static>true</static>
+      <pose>0.9769402418223976 -1.4956508205205763 1.2081846756696488 0 0 3.2343853586511515</pose>
+      <link name="rock">
+        <collision name="collision">
+          <geometry>
+            <sphere>
+              <radius>0.30541599077215553</radius>
+            </sphere>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/daisy/lunar_nav_ws/terrain/rocks/rock_0.obj</uri>
+              <scale>0.4363085582459365 0.3490468465967492 0.30541599077215553</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.29925384322945225 0.29925384322945225 0.28429115106797964 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="lunar_rock_46">
+      <static>true</static>
+      <pose>-0.8876160906517718 -3.8152153896063563 1.2096970583435218 0 0 2.3038907373934343</pose>
+      <link name="rock">
+        <collision name="collision">
+          <geometry>
+            <sphere>
+              <radius>0.3455901940850334</radius>
+            </sphere>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/daisy/lunar_nav_ws/terrain/rocks/rock_1.obj</uri>
+              <scale>0.49370027726433346 0.3949602218114668 0.3455901940850334</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.3280132212044082 0.3280132212044082 0.31161256014418776 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="lunar_rock_47">
+      <static>true</static>
+      <pose>-6.475178941161241 4.211350662522429 1.331316272797648 0 0 5.552097097416747</pose>
+      <link name="rock">
+        <collision name="collision">
+          <geometry>
+            <sphere>
+              <radius>0.18453348406537112</radius>
+            </sphere>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/daisy/lunar_nav_ws/terrain/rocks/rock_6.obj</uri>
+              <scale>0.2636192629505302 0.21089541036042414 0.18453348406537112</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.46025716655123916 0.46025716655123916 0.43724430822367716 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="lunar_rock_48">
+      <static>true</static>
+      <pose>1.8027400480642832 -8.610649910582243 1.2464166199687778 0 0 5.344850966709921</pose>
+      <link name="rock">
+        <collision name="collision">
+          <geometry>
+            <sphere>
+              <radius>0.1467704342655971</radius>
+            </sphere>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/daisy/lunar_nav_ws/terrain/rocks/rock_2.obj</uri>
+              <scale>0.20967204895085303 0.16773763916068243 0.1467704342655971</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.26018549495240667 0.26018549495240667 0.24717622020478633 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="lunar_rock_49">
+      <static>true</static>
+      <pose>1.851192827693744 8.86144414266253 0.7083754610759674 0 0 0.08083217967778879</pose>
+      <link name="rock">
+        <collision name="collision">
+          <geometry>
+            <sphere>
+              <radius>0.30221383246883915</radius>
+            </sphere>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/daisy/lunar_nav_ws/terrain/rocks/rock_7.obj</uri>
+              <scale>0.431734046384056 0.34538723710724484 0.30221383246883915</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.383245883353625 0.383245883353625 0.36408358918594375 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>

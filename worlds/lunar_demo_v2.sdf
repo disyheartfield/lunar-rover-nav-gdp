@@ -1,0 +1,1052 @@
+<sdf version='1.10'>
+  <world name='lunar'>
+    <gravity>0 0 -1.6200000000000001</gravity>
+    <physics name='physics' type='ignored'>
+      <max_step_size>0.002</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <real_time_update_rate>1000</real_time_update_rate>
+    </physics>
+    <plugin name='gz::sim::systems::Physics' filename='gz-sim-physics-system'/>
+    <plugin name='gz::sim::systems::UserCommands' filename='gz-sim-user-commands-system'/>
+    <plugin name='gz::sim::systems::SceneBroadcaster' filename='gz-sim-scene-broadcaster-system'/>
+    <plugin name='gz::sim::systems::Sensors' filename='gz-sim-sensors-system'>
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin name='gz::sim::systems::Imu' filename='gz-sim-imu-system'/>
+    <scene>
+      <ambient>0.5 0.5 0.5 1</ambient>
+      <background>0.0199999996 0.0199999996 0.0199999996 1</background>
+      <shadows>true</shadows>
+    </scene>
+    <magnetic_field>5.5644999999999998e-06 2.2875799999999999e-05 -4.2388400000000002e-05</magnetic_field>
+    <atmosphere type='adiabatic'/>
+    <model name='lunar_terrain'>
+      <static>true</static>
+      <link name='terrain'>
+        <collision name='collision'>
+          <geometry>
+            <mesh>
+              <uri>file:///home/daisy/lunar_nav_ws/terrain/lunar_terrain.obj</uri>
+            </mesh>
+          </geometry>
+        </collision>
+        <visual name='visual'>
+          <geometry>
+            <mesh>
+              <uri>file:///home/daisy/lunar_nav_ws/terrain/lunar_terrain.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.400000006 0.400000006 0.400000006 1</ambient>
+            <diffuse>0.550000012 0.529999971 0.5 1</diffuse>
+            <specular>0.0199999996 0.0199999996 0.0199999996 1</specular>
+          </material>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
+      </link>
+      <pose>2 0 0 0 0 0</pose>
+      <self_collide>false</self_collide>
+    </model>
+    <model name='red_cube'>
+      <static>true</static>
+      <pose>-1 1.4775600433349609 1.6392600536346436 0 0 0</pose>
+      <link name='body'>
+        <visual name='visual'>
+          <geometry>
+            <box>
+              <size>0.59999999999999998 0.59999999999999998 0.80000000000000004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.899999976 0.100000001 0.100000001 1</ambient>
+            <diffuse>0.899999976 0.100000001 0.100000001 1</diffuse>
+          </material>
+        </visual>
+        <collision name='collision'>
+          <geometry>
+            <box>
+              <size>0.59999999999999998 0.59999999999999998 0.80000000000000004</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode/>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+        <pose>0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
+      </link>
+      <self_collide>false</self_collide>
+    </model>
+    <model name='blue_column'>
+      <static>true</static>
+      <pose>1 -1 1.8087500333786011 0 0 0</pose>
+      <link name='body'>
+        <visual name='visual'>
+          <geometry>
+            <cylinder>
+              <radius>0.29999999999999999</radius>
+              <length>1.2</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.100000001 0.300000012 0.899999976 1</ambient>
+            <diffuse>0.100000001 0.300000012 0.899999976 1</diffuse>
+          </material>
+        </visual>
+        <collision name='collision'>
+          <geometry>
+            <cylinder>
+              <radius>0.29999999999999999</radius>
+              <length>1.2</length>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode/>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+        <pose>0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
+      </link>
+      <self_collide>false</self_collide>
+    </model>
+    <model name='green_sphere'>
+      <static>true</static>
+      <pose>-2.4725842475891113 -1.5 1.6100000143051147 0 0 0</pose>
+      <link name='body'>
+        <visual name='visual'>
+          <geometry>
+            <sphere>
+              <radius>0.40000000000000002</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.100000001 0.800000012 0.200000003 1</ambient>
+            <diffuse>0.100000001 0.800000012 0.200000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name='collision'>
+          <geometry>
+            <sphere>
+              <radius>0.40000000000000002</radius>
+            </sphere>
+          </geometry>
+          <surface>
+            <friction>
+              <ode/>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+        <pose>0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
+      </link>
+      <self_collide>false</self_collide>
+    </model>
+    <model name='yellow_wall'>
+      <static>true</static>
+      <pose>7 2 1.8975100517272949 0 0 0</pose>
+      <link name='body'>
+        <visual name='visual'>
+          <geometry>
+            <box>
+              <size>0.29999999999999999 2 1.3</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.899999976 0.800000012 0.100000001 1</ambient>
+            <diffuse>0.899999976 0.800000012 0.100000001 1</diffuse>
+          </material>
+        </visual>
+        <collision name='collision'>
+          <geometry>
+            <box>
+              <size>0.29999999999999999 2 1.3</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode/>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+        <pose>0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
+      </link>
+      <self_collide>false</self_collide>
+    </model>
+    <model name='boulder_1'>
+      <static>true</static>
+      <pose>6 5 1.8538700342178345 0 0 0</pose>
+      <link name='body'>
+        <visual name='visual'>
+          <geometry>
+            <sphere>
+              <radius>0.59999999999999998</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.400000006 0.400000006 0.400000006 1</ambient>
+            <diffuse>0.400000006 0.400000006 0.400000006 1</diffuse>
+          </material>
+        </visual>
+        <collision name='collision'>
+          <geometry>
+            <sphere>
+              <radius>0.59999999999999998</radius>
+            </sphere>
+          </geometry>
+          <surface>
+            <friction>
+              <ode/>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+        <pose>0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
+      </link>
+      <self_collide>false</self_collide>
+    </model>
+    <model name='boulder_2'>
+      <static>true</static>
+      <pose>3.5862648487091064 -2 1.6997499465942383 0 0 0</pose>
+      <link name='body'>
+        <visual name='visual'>
+          <geometry>
+            <sphere>
+              <radius>0.5</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.5 0.5 0.5 1</ambient>
+            <diffuse>0.5 0.5 0.5 1</diffuse>
+          </material>
+        </visual>
+        <collision name='collision'>
+          <geometry>
+            <sphere>
+              <radius>0.5</radius>
+            </sphere>
+          </geometry>
+          <surface>
+            <friction>
+              <ode/>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+        <pose>0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
+      </link>
+      <self_collide>false</self_collide>
+    </model>
+    <model name='lunar_rover'>
+      <link name='chassis'>
+        <pose>0 0 0.17999999999999999 0 0 0</pose>
+        <inertial>
+          <mass>5</mass>
+          <inertia>
+            <ixx>0.10000000000000001</ixx>
+            <iyy>0.14999999999999999</iyy>
+            <izz>0.20000000000000001</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+          <pose>0 0 0 0 0 0</pose>
+        </inertial>
+        <visual name='body'>
+          <geometry>
+            <box>
+              <size>0.59999999999999998 0.40000000000000002 0.20000000000000001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.800000012 0.600000024 0.150000006 1</ambient>
+            <diffuse>0.800000012 0.600000024 0.150000006 1</diffuse>
+          </material>
+        </visual>
+        <collision name='body'>
+          <geometry>
+            <box>
+              <size>0.59999999999999998 0.40000000000000002 0.20000000000000001</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode/>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+        <sensor name='tof_camera' type='rgbd_camera'>
+          <pose>0.32000000000000001 0 0.20000000000000001 0 0.17453292519943295 0</pose>
+          <always_on>true</always_on>
+          <update_rate>10</update_rate>
+          <visualize>false</visualize>
+          <topic>/tof</topic>
+          <camera>
+            <horizontal_fov>1.0471975511965976</horizontal_fov>
+            <image>
+              <width>320</width>
+              <height>240</height>
+              <format>R8G8B8</format>
+            </image>
+            <clip>
+              <near>0.14999999999999999</near>
+              <far>5</far>
+            </clip>
+          </camera>
+        </sensor>
+        <sensor name='realsense_left' type='camera'>
+          <pose>0.32000000000000001 0.025000000000000001 0.29999999999999999 0 0 0</pose>
+          <topic>/realsense/left/image</topic>
+          <update_rate>10</update_rate>
+          <enable_metrics>false</enable_metrics>
+          <camera>
+            <pose>0 0 0 0 0 0</pose>
+            <horizontal_fov>1.5184364492350666</horizontal_fov>
+            <image>
+              <width>640</width>
+              <height>480</height>
+              <format>RGB_INT8</format>
+              <anti_aliasing>4</anti_aliasing>
+            </image>
+            <camera_info_topic>__default__</camera_info_topic>
+            <trigger_topic></trigger_topic>
+            <triggered>false</triggered>
+            <clip>
+              <near>0.20000000000000001</near>
+              <far>10</far>
+            </clip>
+            <save enabled='false'>
+              <path>__default__</path>
+            </save>
+            <visibility_mask>4294967295</visibility_mask>
+            <noise>
+              <type>none</type>
+              <mean>0</mean>
+              <stddev>0</stddev>
+            </noise>
+            <distortion>
+              <k1>0</k1>
+              <k2>0</k2>
+              <k3>0</k3>
+              <p1>0</p1>
+              <p2>0</p2>
+              <center>0.5 0.5</center>
+            </distortion>
+            <lens>
+              <type>stereographic</type>
+              <scale_to_hfov>true</scale_to_hfov>
+              <cutoff_angle>1.5707963267948966</cutoff_angle>
+              <env_texture_size>256</env_texture_size>
+            </lens>
+            <optical_frame_id></optical_frame_id>
+          </camera>
+        </sensor>
+        <sensor name='realsense_right' type='camera'>
+          <pose>0.32000000000000001 -0.025000000000000001 0.29999999999999999 0 0 0</pose>
+          <topic>/realsense/right/image</topic>
+          <update_rate>10</update_rate>
+          <enable_metrics>false</enable_metrics>
+          <camera>
+            <pose>0 0 0 0 0 0</pose>
+            <horizontal_fov>1.5184364492350666</horizontal_fov>
+            <image>
+              <width>640</width>
+              <height>480</height>
+              <format>RGB_INT8</format>
+              <anti_aliasing>4</anti_aliasing>
+            </image>
+            <camera_info_topic>__default__</camera_info_topic>
+            <trigger_topic></trigger_topic>
+            <triggered>false</triggered>
+            <clip>
+              <near>0.20000000000000001</near>
+              <far>10</far>
+            </clip>
+            <save enabled='false'>
+              <path>__default__</path>
+            </save>
+            <visibility_mask>4294967295</visibility_mask>
+            <noise>
+              <type>none</type>
+              <mean>0</mean>
+              <stddev>0</stddev>
+            </noise>
+            <distortion>
+              <k1>0</k1>
+              <k2>0</k2>
+              <k3>0</k3>
+              <p1>0</p1>
+              <p2>0</p2>
+              <center>0.5 0.5</center>
+            </distortion>
+            <lens>
+              <type>stereographic</type>
+              <scale_to_hfov>true</scale_to_hfov>
+              <cutoff_angle>1.5707963267948966</cutoff_angle>
+              <env_texture_size>256</env_texture_size>
+            </lens>
+            <optical_frame_id></optical_frame_id>
+          </camera>
+        </sensor>
+        <sensor name='imu' type='imu'>
+          <pose>0 0 0.29999999999999999 0 0 0</pose>
+          <topic>/imu</topic>
+          <update_rate>100</update_rate>
+          <enable_metrics>false</enable_metrics>
+          <imu>
+            <orientation_reference_frame>
+              <localization>CUSTOM</localization>
+              <custom_rpy>0 0 0</custom_rpy>
+              <grav_dir_x>1 0 0</grav_dir_x>
+            </orientation_reference_frame>
+            <angular_velocity>
+              <x>
+                <noise type='none'>
+                  <mean>0</mean>
+                  <stddev>0</stddev>
+                  <bias_mean>0</bias_mean>
+                  <bias_stddev>0</bias_stddev>
+                  <dynamic_bias_stddev>0</dynamic_bias_stddev>
+                  <dynamic_bias_correlation_time>0</dynamic_bias_correlation_time>
+                  <precision>0</precision>
+                </noise>
+              </x>
+              <y>
+                <noise type='none'>
+                  <mean>0</mean>
+                  <stddev>0</stddev>
+                  <bias_mean>0</bias_mean>
+                  <bias_stddev>0</bias_stddev>
+                  <dynamic_bias_stddev>0</dynamic_bias_stddev>
+                  <dynamic_bias_correlation_time>0</dynamic_bias_correlation_time>
+                  <precision>0</precision>
+                </noise>
+              </y>
+              <z>
+                <noise type='none'>
+                  <mean>0</mean>
+                  <stddev>0</stddev>
+                  <bias_mean>0</bias_mean>
+                  <bias_stddev>0</bias_stddev>
+                  <dynamic_bias_stddev>0</dynamic_bias_stddev>
+                  <dynamic_bias_correlation_time>0</dynamic_bias_correlation_time>
+                  <precision>0</precision>
+                </noise>
+              </z>
+            </angular_velocity>
+            <linear_acceleration>
+              <x>
+                <noise type='none'>
+                  <mean>0</mean>
+                  <stddev>0</stddev>
+                  <bias_mean>0</bias_mean>
+                  <bias_stddev>0</bias_stddev>
+                  <dynamic_bias_stddev>0</dynamic_bias_stddev>
+                  <dynamic_bias_correlation_time>0</dynamic_bias_correlation_time>
+                  <precision>0</precision>
+                </noise>
+              </x>
+              <y>
+                <noise type='none'>
+                  <mean>0</mean>
+                  <stddev>0</stddev>
+                  <bias_mean>0</bias_mean>
+                  <bias_stddev>0</bias_stddev>
+                  <dynamic_bias_stddev>0</dynamic_bias_stddev>
+                  <dynamic_bias_correlation_time>0</dynamic_bias_correlation_time>
+                  <precision>0</precision>
+                </noise>
+              </y>
+              <z>
+                <noise type='none'>
+                  <mean>0</mean>
+                  <stddev>0</stddev>
+                  <bias_mean>0</bias_mean>
+                  <bias_stddev>0</bias_stddev>
+                  <dynamic_bias_stddev>0</dynamic_bias_stddev>
+                  <dynamic_bias_correlation_time>0</dynamic_bias_correlation_time>
+                  <precision>0</precision>
+                </noise>
+              </z>
+            </linear_acceleration>
+            <enable_orientation>true</enable_orientation>
+          </imu>
+        </sensor>
+        <enable_wind>false</enable_wind>
+      </link>
+      <link name='front_left_wheel'>
+        <pose>0.22000000000000153 0.24999999999999956 0.099999999999999645 1.570800000000002 -1.095347540403621 -2.3041849644022819e-15</pose>
+        <inertial>
+          <mass>0.40000000000000002</mass>
+          <inertia>
+            <ixx>0.002</ixx>
+            <iyy>0.002</iyy>
+            <izz>0.002</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+          <pose>0 0 0 0 0 0</pose>
+        </inertial>
+        <visual name='wheel'>
+          <geometry>
+            <cylinder>
+              <radius>0.10000000000000001</radius>
+              <length>0.080000000000000002</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.150000006 0.150000006 0.150000006 1</ambient>
+            <diffuse>0.150000006 0.150000006 0.150000006 1</diffuse>
+          </material>
+        </visual>
+        <collision name='wheel'>
+          <geometry>
+            <cylinder>
+              <radius>0.10000000000000001</radius>
+              <length>0.080000000000000002</length>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode/>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+        <enable_wind>false</enable_wind>
+      </link>
+      <joint name='front_left_joint' type='revolute'>
+        <parent>chassis</parent>
+        <child>front_left_wheel</child>
+        <axis>
+          <xyz>0 -3.673205103194022e-06 -0.99999999999325384</xyz>
+          <limit>
+            <lower>-inf</lower>
+            <upper>inf</upper>
+            <effort>inf</effort>
+            <velocity>inf</velocity>
+            <stiffness>100000000</stiffness>
+            <dissipation>1</dissipation>
+          </limit>
+          <dynamics>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+            <damping>0</damping>
+            <friction>0</friction>
+          </dynamics>
+        </axis>
+        <pose>2.7755599999999997e-17 0 -5.5511199999999995e-17 0 0 0</pose>
+      </joint>
+      <link name='rear_left_wheel'>
+        <pose>-0.21999999999999975 0.25 0.099999999999999645 1.5708000000000018 -1.0953475382307241 -2.1829120623259566e-15</pose>
+        <inertial>
+          <mass>0.40000000000000002</mass>
+          <inertia>
+            <ixx>0.002</ixx>
+            <iyy>0.002</iyy>
+            <izz>0.002</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+          <pose>0 0 0 0 0 0</pose>
+        </inertial>
+        <visual name='wheel'>
+          <geometry>
+            <cylinder>
+              <radius>0.10000000000000001</radius>
+              <length>0.080000000000000002</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.150000006 0.150000006 0.150000006 1</ambient>
+            <diffuse>0.150000006 0.150000006 0.150000006 1</diffuse>
+          </material>
+        </visual>
+        <collision name='wheel'>
+          <geometry>
+            <cylinder>
+              <radius>0.10000000000000001</radius>
+              <length>0.080000000000000002</length>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode/>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+        <enable_wind>false</enable_wind>
+      </link>
+      <joint name='rear_left_joint' type='revolute'>
+        <parent>chassis</parent>
+        <child>rear_left_wheel</child>
+        <axis>
+          <xyz>0 -3.673205103194022e-06 -0.99999999999325384</xyz>
+          <limit>
+            <lower>-inf</lower>
+            <upper>inf</upper>
+            <effort>inf</effort>
+            <velocity>inf</velocity>
+            <stiffness>100000000</stiffness>
+            <dissipation>1</dissipation>
+          </limit>
+          <dynamics>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+            <damping>0</damping>
+            <friction>0</friction>
+          </dynamics>
+        </axis>
+        <pose>-2.7755599999999997e-17 0 -5.5511199999999995e-17 0 0 0</pose>
+      </joint>
+      <link name='front_right_wheel'>
+        <pose>0.22000000000000153 -0.25000000000000133 0.099999999999999423 1.5708000000000002 -0.93259463855819325 -8.3860450694857137e-16</pose>
+        <inertial>
+          <mass>0.40000000000000002</mass>
+          <inertia>
+            <ixx>0.002</ixx>
+            <iyy>0.002</iyy>
+            <izz>0.002</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+          <pose>0 0 0 0 0 0</pose>
+        </inertial>
+        <visual name='wheel'>
+          <geometry>
+            <cylinder>
+              <radius>0.10000000000000001</radius>
+              <length>0.080000000000000002</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.150000006 0.150000006 0.150000006 1</ambient>
+            <diffuse>0.150000006 0.150000006 0.150000006 1</diffuse>
+          </material>
+        </visual>
+        <collision name='wheel'>
+          <geometry>
+            <cylinder>
+              <radius>0.10000000000000001</radius>
+              <length>0.080000000000000002</length>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode/>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+        <enable_wind>false</enable_wind>
+      </link>
+      <joint name='front_right_joint' type='revolute'>
+        <parent>chassis</parent>
+        <child>front_right_wheel</child>
+        <axis>
+          <xyz>0 -3.673205103194022e-06 -0.99999999999325384</xyz>
+          <limit>
+            <lower>-inf</lower>
+            <upper>inf</upper>
+            <effort>inf</effort>
+            <velocity>inf</velocity>
+            <stiffness>100000000</stiffness>
+            <dissipation>1</dissipation>
+          </limit>
+          <dynamics>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+            <damping>0</damping>
+            <friction>0</friction>
+          </dynamics>
+        </axis>
+        <pose>2.7755599999999997e-17 5.5511199999999995e-17 0 0 0 0</pose>
+      </joint>
+      <link name='rear_right_wheel'>
+        <pose>-0.22000000000000064 -0.25 0.099999999999999867 1.5708000000000013 -0.9325946382603898 -1.2113176206616099e-15</pose>
+        <inertial>
+          <mass>0.40000000000000002</mass>
+          <inertia>
+            <ixx>0.002</ixx>
+            <iyy>0.002</iyy>
+            <izz>0.002</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+          <pose>0 0 0 0 0 0</pose>
+        </inertial>
+        <visual name='wheel'>
+          <geometry>
+            <cylinder>
+              <radius>0.10000000000000001</radius>
+              <length>0.080000000000000002</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.150000006 0.150000006 0.150000006 1</ambient>
+            <diffuse>0.150000006 0.150000006 0.150000006 1</diffuse>
+          </material>
+        </visual>
+        <collision name='wheel'>
+          <geometry>
+            <cylinder>
+              <radius>0.10000000000000001</radius>
+              <length>0.080000000000000002</length>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode/>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+        <enable_wind>false</enable_wind>
+      </link>
+      <joint name='rear_right_joint' type='revolute'>
+        <parent>chassis</parent>
+        <child>rear_right_wheel</child>
+        <axis>
+          <xyz>0 -3.673205103194022e-06 -0.99999999999325384</xyz>
+          <limit>
+            <lower>-inf</lower>
+            <upper>inf</upper>
+            <effort>inf</effort>
+            <velocity>inf</velocity>
+            <stiffness>100000000</stiffness>
+            <dissipation>1</dissipation>
+          </limit>
+          <dynamics>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+            <damping>0</damping>
+            <friction>0</friction>
+          </dynamics>
+        </axis>
+        <pose>-2.7755599999999997e-17 5.5511199999999995e-17 0 0 0 0</pose>
+      </joint>
+      <plugin name='gz::sim::systems::DiffDrive' filename='gz-sim-diff-drive-system'>
+        <left_joint>front_left_joint</left_joint>
+        <left_joint>rear_left_joint</left_joint>
+        <right_joint>front_right_joint</right_joint>
+        <right_joint>rear_right_joint</right_joint>
+        <wheel_separation>0.5</wheel_separation>
+        <wheel_radius>0.1</wheel_radius>
+        <topic>/cmd_vel</topic>
+        <odom_topic>/odom</odom_topic>
+        <odom_publish_frequency>30</odom_publish_frequency>
+      </plugin>
+      <pose>4.1501415842657989 4.2456319926859765 1.2460733276928559 -0.007311875413793671 -0.0021729673111732816 0.23048619115485819</pose>
+      <static>false</static>
+      <self_collide>false</self_collide>
+    </model>
+    <model name='cylinder'>
+      <pose>1.9573291776208022 5.2554215907986404 -40683.075782122745 0 0 0</pose>
+      <link name='cylinder_link'>
+        <inertial>
+          <inertia>
+            <ixx>0.14580000000000001</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.14580000000000001</iyy>
+            <iyz>0</iyz>
+            <izz>0.125</izz>
+          </inertia>
+          <mass>1</mass>
+          <pose>0 0 0 0 0 0</pose>
+        </inertial>
+        <collision name='cylinder_collision'>
+          <geometry>
+            <cylinder>
+              <radius>0.5</radius>
+              <length>1</length>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode/>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+        <visual name='cylinder_visual'>
+          <geometry>
+            <cylinder>
+              <radius>0.5</radius>
+              <length>1</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.300000012 0.300000012 0.300000012 1</ambient>
+            <diffuse>0.699999988 0.699999988 0.699999988 1</diffuse>
+            <specular>1 1 1 1</specular>
+          </material>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+        <enable_wind>false</enable_wind>
+      </link>
+      <static>false</static>
+      <self_collide>false</self_collide>
+    </model>
+    <model name='red_cube_1'>
+      <static>true</static>
+      <pose>0.6854958309505248 4.495101876573699 1.6392600536346436 0 0 0</pose>
+      <link name='body'>
+        <visual name='visual'>
+          <geometry>
+            <box>
+              <size>0.59999999999999998 0.59999999999999998 0.80000000000000004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.899999976 0.100000001 0.100000001 1</ambient>
+            <diffuse>0.899999976 0.100000001 0.100000001 1</diffuse>
+          </material>
+        </visual>
+        <collision name='collision'>
+          <geometry>
+            <box>
+              <size>0.59999999999999998 0.59999999999999998 0.80000000000000004</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode/>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+      </link>
+      <self_collide>false</self_collide>
+    </model>
+    <model name='red_cube_2'>
+      <static>true</static>
+      <pose>0.37178866395245525 4.1186932137987826 1.6392600536346436 0 0 0</pose>
+      <link name='body'>
+        <visual name='visual'>
+          <geometry>
+            <box>
+              <size>0.59999999999999998 0.59999999999999998 0.80000000000000004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.899999976 0.100000001 0.100000001 1</ambient>
+            <diffuse>0.899999976 0.100000001 0.100000001 1</diffuse>
+          </material>
+        </visual>
+        <collision name='collision'>
+          <geometry>
+            <box>
+              <size>0.59999999999999998 0.59999999999999998 0.80000000000000004</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode/>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+      </link>
+      <self_collide>false</self_collide>
+    </model>
+    <model name='yellow_wall_1'>
+      <static>true</static>
+      <pose>1.1756257989216197 1.3137344978668746 1.8975100517272949 0 0 0</pose>
+      <link name='body'>
+        <visual name='visual'>
+          <geometry>
+            <box>
+              <size>0.29999999999999999 2 1.3</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.899999976 0.800000012 0.100000001 1</ambient>
+            <diffuse>0.899999976 0.800000012 0.100000001 1</diffuse>
+          </material>
+        </visual>
+        <collision name='collision'>
+          <geometry>
+            <box>
+              <size>0.29999999999999999 2 1.3</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode/>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+      </link>
+      <self_collide>false</self_collide>
+    </model>
+    <model name='yellow_wall_1_1'>
+      <static>true</static>
+      <pose>6.3675619343929526 -1.4194514709240655 1.8975100517272949 0 0 0</pose>
+      <link name='body'>
+        <visual name='visual'>
+          <geometry>
+            <box>
+              <size>0.29999999999999999 2 1.3</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.899999976 0.800000012 0.100000001 1</ambient>
+            <diffuse>0.899999976 0.800000012 0.100000001 1</diffuse>
+          </material>
+        </visual>
+        <collision name='collision'>
+          <geometry>
+            <box>
+              <size>0.29999999999999999 2 1.3</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode/>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+      </link>
+      <self_collide>false</self_collide>
+    </model>
+    <light name='sun' type='directional'>
+      <pose>0 0 10 0 0 0</pose>
+      <cast_shadows>true</cast_shadows>
+      <intensity>1</intensity>
+      <direction>-0.69999999999999996 -0.69999999999999996 -0.17000000000000001</direction>
+      <diffuse>0.899999976 0.899999976 0.850000024 1</diffuse>
+      <specular>0.100000001 0.100000001 0.100000001 1</specular>
+      <attenuation>
+        <range>10</range>
+        <linear>1</linear>
+        <constant>1</constant>
+        <quadratic>0</quadratic>
+      </attenuation>
+      <spot>
+        <inner_angle>0</inner_angle>
+        <outer_angle>0</outer_angle>
+        <falloff>0</falloff>
+      </spot>
+    </light>
+  </world>
+</sdf>

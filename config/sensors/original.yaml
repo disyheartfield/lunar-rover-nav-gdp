@@ -1,0 +1,43 @@
+# Provisional sensor specifications.
+# Distances in metres, angles in degrees.
+# Replace with actual hardware specifications when confirmed.
+
+tof:
+  enabled: true
+  model: "Arducam ToF - provisional"
+  width: 320
+  height: 240
+  update_rate: 10
+  horizontal_fov: 60
+  min_range: 0.15
+  max_range: 5.0
+  position: [0.32, 0.0, 0.20]
+  orientation: [0, 10, 0]
+
+realsense:
+  enabled: true
+  model: "RealSense stereo - provisional"
+  width: 640
+  height: 480
+  update_rate: 10
+  horizontal_fov: 87
+  min_range: 0.2
+  max_range: 10.0
+  baseline: 0.05
+  position: [0.32, 0.0, 0.30]
+  orientation: [0, 0, 0]
+
+imu:
+  enabled: true
+  update_rate: 100
+  position: [0.0, 0.0, 0.30]
+  orientation: [0, 0, 0]
+
+star_tracker:
+  enabled: true
+  update_rate: 5
+  position: [0.0, 0.0, 0.35]
+  orientation: [0, -90, 0]
+
+wheel_odometry:
+  update_rate: 30

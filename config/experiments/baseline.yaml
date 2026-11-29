@@ -1,0 +1,23 @@
+experiment:
+  name: ideal_baseline
+  random_seed: 42
+
+tof:
+  noise_std_m: 0.0
+  bias_m: 0.0
+  dropout_probability: 0.0
+
+realsense:
+  disparity_noise_std_px: 0.0
+  dropout_probability: 0.0
+
+imu:
+  acceleration_noise_std: 0.0
+  angular_velocity_noise_std: 0.0
+
+star_tracker:
+  attitude_noise_std_deg: 0.0
+  dropout_probability: 0.0
+
+wheel_odometry:
+  slip_ratio: 0.0

@@ -1,0 +1,62 @@
+tof:
+  enabled: true
+  model: Arducam ToF - provisional
+  width: 320
+  height: 240
+  update_rate: 10
+  horizontal_fov: 60
+  min_range: 0.15
+  max_range: 5.0
+  position:
+  - 0.32
+  - 0.0
+  - 0.2
+  orientation:
+  - 0
+  - 45
+  - 0
+realsense:
+  enabled: true
+  model: Intel RealSense D435i
+  width: 640
+  height: 480
+  update_rate: 10
+  horizontal_fov: 87
+  min_range: 0.2
+  max_range: 10.0
+  baseline: 0.05
+  position:
+  - 0.2
+  - 0.0
+  - 0.47
+  orientation:
+  - 0
+  - 30
+  - 0
+  pivot_enabled: false
+  rgb_enabled: true
+  ir_projector_enabled: false
+imu:
+  enabled: true
+  update_rate: 100
+  position:
+  - 0.2
+  - 0.0
+  - 0.47
+  orientation:
+  - 0
+  - 30
+  - 0
+star_tracker:
+  enabled: false
+  update_rate: 5
+  position:
+  - 0.0
+  - 0.0
+  - 0.35
+  orientation:
+  - 0
+  - -90
+  - 0
+wheel_odometry:
+  update_rate: 30
